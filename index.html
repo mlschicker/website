@@ -4,109 +4,467 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maximilian Schicker | Optimization & Algorithms</title>
+  <title>Maximilian Schicker | Zuse Institute Berlin</title>
 
   <!-- SEO -->
   <meta name="description"
-    content="Maximilian Schicker — PhD researcher at Zuse Institute Berlin and IBM Research Zürich, working on combinatorial optimization, algorithm design, and quantum optimization." />
+    content="Maximilian Schicker is a PhD researcher at Zuse Institute Berlin working on combinatorial optimization, algorithm design, and quantum optimization." />
   <meta name="author" content="Maximilian Schicker" />
   <meta name="keywords"
-    content="Maximilian Schicker, combinatorial optimization, quantum optimization, algorithm design, scheduling theory, discrete mathematics, ZIB, IBM Research, mathematics, PhD" />
-  <link rel="canonical" href="https://schicker.org" />
+    content="Maximilian Schicker, Zuse Institute Berlin, ZIB, combinatorial optimization, quantum optimization, algorithm design, scheduling, discrete mathematics, QOBLIB" />
+  <link rel="canonical" href="https://www.schicker.org/" />
 
-  <!-- Open Graph (link previews on LinkedIn, Slack, iMessage, etc.) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://schicker.org" />
-  <meta property="og:title" content="Maximilian Schicker | Optimization & Algorithms" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://www.schicker.org/" />
+  <meta property="og:title" content="Maximilian Schicker | Zuse Institute Berlin" />
   <meta property="og:description"
-    content="PhD researcher at Zuse Institute Berlin and IBM Research Zürich, working on combinatorial optimization, algorithm design, and quantum optimization." />
-  <meta property="og:image" content="https://schicker.org/images/og-image.png" />
+    content="PhD researcher at Zuse Institute Berlin working on combinatorial optimization, algorithm design, and quantum optimization." />
   <meta property="og:site_name" content="Maximilian Schicker" />
   <meta property="og:locale" content="en_US" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Maximilian Schicker | Optimization & Algorithms" />
+  <meta name="twitter:title" content="Maximilian Schicker | Zuse Institute Berlin" />
   <meta name="twitter:description"
-    content="PhD researcher at Zuse Institute Berlin and IBM Research Zürich, working on combinatorial optimization, algorithm design, and quantum optimization." />
-  <meta name="twitter:image" content="https://schicker.org/images/og-image.png" />
+    content="PhD researcher at Zuse Institute Berlin working on combinatorial optimization, algorithm design, and quantum optimization." />
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <!-- Google Fonts (example) -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&display=swap"
+
+  <!-- Apply saved / system theme before first paint -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) { }
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
     rel="stylesheet" />
+
   <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Maximilian Schicker",
-    "url": "https://schicker.org",
-    "image": "https://schicker.org/images/og-image.png",
+    "url": "https://www.schicker.org/",
+    "image": "https://www.schicker.org/images/profile_picture_new.jpeg",
     "jobTitle": "PhD Researcher",
-    "description": "PhD researcher at Zuse Institute Berlin and IBM Research Zürich, working on combinatorial optimization, algorithm design, and quantum optimization.",
+    "email": "mailto:schicker@zib.de",
+    "description": "PhD researcher at Zuse Institute Berlin working on combinatorial optimization, algorithm design, and quantum optimization.",
     "worksFor": {
       "@type": "Organization",
       "name": "Zuse Institute Berlin",
       "url": "https://www.zib.de/"
     },
     "alumniOf": {
-      "@type": "Organization",
+      "@type": "CollegeOrUniversity",
       "name": "Technische Universität Berlin",
       "url": "https://www.tu.berlin/"
     },
+    "knowsAbout": [
+      "Combinatorial optimization",
+      "Quantum optimization",
+      "Algorithm design and analysis",
+      "Scheduling theory",
+      "Mathematical programming"
+    ],
     "sameAs": [
-      "https://github.com/mlschicker",
-      "https://www.linkedin.com/in/maximilian-schicker-5089122aa/",
       "https://orcid.org/0009-0008-8939-7791",
-      "https://scholar.google.com/citations?user=H9sqlS0AAAAJ"
+      "https://scholar.google.com/citations?user=H9sqlS0AAAAJ",
+      "https://github.com/mlschicker",
+      "https://www.linkedin.com/in/maximilian-schicker-5089122aa/"
     ]
   }
   </script>
 
-  <!-- CSS -->
   <link rel="stylesheet" href="styles/main.css" />
   <script src="https://kit.fontawesome.com/8adc4d7797.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-  <!-- Navigation -->
-  <header>
-    <nav class="navbar">
-      <div class="logo">
-        <a href="#hero"><strong>Maximilian Schicker</strong></a>
-      </div>
-      <ul class="nav-links">
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main">
+      <a href="#top" class="brand">Maximilian Schicker</a>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#talks">Talks</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#conferences">Conferences</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode">
-        <i class="fas fa-moon"></i>
-      </button>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle dark mode">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button id="nav-toggle" class="icon-button nav-toggle" type="button" aria-label="Open menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </nav>
   </header>
 
-  <!-- Hero / Landing Section -->
-  <section id="hero" class="hero-section">
-    <canvas id="hero-bg"></canvas>
-    <div class="hero-content">
-      <h1>Hello, I'm <span>Max</span>.</h1>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <canvas id="hero-bg" aria-hidden="true"></canvas>
+      <span id="hero-caption" class="hero-caption" aria-hidden="true"></span>
+      <div class="hero-inner container">
+        <div class="hero-text">
+          <h1 id="hero-name">Maximilian Schicker</h1>
+          <p class="hero-role">PhD Researcher at <a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse
+              Institute Berlin</a></p>
+          <p class="hero-summary">
+            I'm Max, a mathematician drawn to problems that are provably hard in theory yet often surprisingly
+            solvable in practice. I work on combinatorial optimization, algorithm design, and quantum optimization.
+          </p>
+          <ul class="hero-links">
+            <li><a class="brand-email" href="mailto:schicker@zib.de"><i class="fas fa-envelope"
+                  aria-hidden="true"></i>Email</a></li>
+            <li><a class="brand-scholar" href="https://scholar.google.com/citations?user=H9sqlS0AAAAJ" target="_blank"
+                rel="noopener"><i class="fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>
+            <li><a class="brand-orcid" href="https://orcid.org/0009-0008-8939-7791" target="_blank" rel="noopener"><i
+                  class="fab fa-orcid" aria-hidden="true"></i>ORCID</a></li>
+            <li><a class="brand-github" href="https://github.com/mlschicker" target="_blank" rel="noopener"><i
+                  class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>
+            <li><a class="brand-linkedin" href="https://www.linkedin.com/in/maximilian-schicker-5089122aa/"
+                target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <img src="images/profile_picture_new.jpeg" alt="Portrait of Maximilian Schicker" width="220" height="220" />
+        </div>
+      </div>
+    </section>
 
-      <pre style="font-family: 'Courier New', Courier, monospace;">
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container section-grid">
+        <h2>About</h2>
+        <div class="prose">
+          <p>
+            I'm a PhD researcher at the <a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute
+              Berlin</a> (ZIB). I care most about the gap between worst-case hardness and what solvers actually
+            achieve, and about measuring that gap honestly for classical and quantum methods alike. Much of my recent
+            work has gone into the <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener">Quantum
+              Optimization Benchmarking Library</a> (QOBLIB), which was built for exactly that
+            comparison.
+          </p>
+          <p>
+            Before my doctorate I was a research intern at
+            <a href="https://research.ibm.com/labs/zurich" target="_blank" rel="noopener">IBM Research Europe</a> in
+            Zürich and studied mathematics at
+            <a href="https://www.tu.berlin/" target="_blank" rel="noopener">TU Berlin</a>. I also run
+            <a href="https://alster-systems.de/" target="_blank" rel="noopener">Alster Systems</a>, a small software
+            company I founded at 18. Running it has taught me that the hardest optimization problems rarely come with
+            a clean objective function.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="section">
+      <div class="container section-grid">
+        <h2>Research</h2>
+        <div>
+          <div class="group">
+            <p class="subheading">Projects</p>
+            <ul class="pub-list">
+              <li>
+                <h3 class="pub-title"><a href="https://zib-aopt.github.io/QOBLIB/" target="_blank"
+                    rel="noopener">Quantum Optimization Benchmarking Library (QOBLIB)</a></h3>
+                <p class="pub-venue">Zuse Institute Berlin, IBM, and international partners · Core contributor since
+                  2024</p>
+                <p class="pub-abstract">
+                  Ten classes of hard combinatorial optimization problems, an "intractable decathlon", with instances,
+                  baseline results, and evaluation protocols that put classical and quantum methods on a common
+                  footing. I also built the project's website, which tracks the state of the art on every instance.
+                </p>
+                <div class="pub-links">
+                  <a href="https://zib-aopt.github.io/QOBLIB/" target="_blank" rel="noopener"><i
+                      class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Website</a>
+                  <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener"><i class="fab fa-github"
+                      aria-hidden="true"></i>Code and data</a>
+                  <a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank" rel="noopener">Paper</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="group">
+            <p class="subheading">Interests</p>
+            <ul class="interest-list" aria-label="Research interests">
+              <li>Combinatorial optimization</li>
+              <li>Quantum optimization</li>
+              <li>Algorithm design and analysis</li>
+              <li>Scheduling theory</li>
+              <li>Mathematical programming</li>
+              <li>Discrete mathematics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="section">
+      <div class="container section-grid">
+        <h2>Publications</h2>
+        <div>
+          <div class="group">
+            <p class="subheading">Journal articles</p>
+            <ul class="pub-list">
+              <li>
+                <h3 class="pub-title"><a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank"
+                    rel="noopener">The Quantum Optimization Benchmarking Library</a></h3>
+                <p class="pub-authors">Thorsten Koch, David E. Bernal Neira, Ying Chen, Giorgio Cortiana, Daniel J.
+                  Egger, Raoul Heese, Narendra N. Hegade, Alejandro Gomez Cadavid, Rhea Huang, Toshinari Itoko, Thomas
+                  Kleinert, Pedro Maciel Xavier, Naeimeh Mohseni, Jhon A. Montanez-Barrera, Koji Nakano, Giacomo
+                  Nannicini, Corey O'Meara, Justin Pauckert, Manuel Proissl, Anurag Ramesh, <strong>Maximilian
+                    Schicker</strong>, Noriaki Shimada, Mitsuharu Takeori, Victor Valls, David Van Bulck, Stefan
+                  Woerner, and Christa Zoufal</p>
+                <p class="pub-venue"><em>Nature Computational Science</em>, 2026</p>
+                <p class="pub-abstract">
+                  The paper introducing QOBLIB: its ten problem classes, instance sets, baseline results, and the
+                  protocol for comparing classical and quantum optimization methods.
+                </p>
+                <div class="pub-links">
+                  <a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank" rel="noopener">DOI</a>
+                  <a href="https://arxiv.org/abs/2504.03832" target="_blank" rel="noopener">arXiv:2504.03832</a>
+                  <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener"><i class="fab fa-github"
+                      aria-hidden="true"></i>Code and data</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="group">
+            <p class="subheading">Theses</p>
+            <ul class="pub-list">
+              <li>
+                <h3 class="pub-title">Solving Higher-Order Binary Optimization Problems</h3>
+                <p class="pub-authors">Maximilian Schicker</p>
+                <p class="pub-venue">Master's thesis, Technische Universität Berlin, 2026. Supervised by Prof. Dr.
+                  Thorsten Koch.</p>
+                <p class="pub-abstract">
+                  Solution methods for unconstrained binary optimization problems whose objective contains terms of
+                  degree higher than two.
+                </p>
+              </li>
+              <li>
+                <h3 class="pub-title">Competitive Algorithms for Non-Clairvoyant Scheduling with Lossy Preemption</h3>
+                <p class="pub-authors">Maximilian Schicker</p>
+                <p class="pub-venue">Bachelor's thesis, Technische Universität Berlin, 2023. Supervised by Prof. Dr. Max
+                  Klimm.</p>
+                <p class="pub-abstract">
+                  Competitive analysis of scheduling algorithms when job processing times are unknown in advance
+                  and every preemption incurs a cost.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Talks & Conferences -->
+    <section id="talks" class="section">
+      <div class="container section-grid">
+        <h2>Talks &amp; Conferences</h2>
+        <ul class="timeline">
+          <li>
+            <div class="tl-date">July 2026</div>
+            <div class="tl-body">
+              <h3><a href="https://ifors2026.at/" target="_blank" rel="noopener">IFORS 2026</a> <span class="role">2
+                  talks</span></h3>
+              <p class="tl-meta">International Federation of Operational Research Societies · Vienna, Austria</p>
+              <ul class="talk-list">
+                <li>The Quantum Optimization Benchmarking Library</li>
+                <li>Multicores, Manycores, GPUs, HPC, and Quantum: Wishes, Hopes, and Reality</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">June 2026</div>
+            <div class="tl-body">
+              <h3>IBM Quantum Optimization Working Group Meeting <span class="role muted">Participant</span></h3>
+              <p class="tl-meta">Czech Technical University · Prague, Czech Republic</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">June 2025</div>
+            <div class="tl-body">
+              <h3><a href="https://zib.de/other/ai2025workshop/" target="_blank" rel="noopener">MODAL Berlin
+                  Algorithmic Intelligence Workshop</a> <span class="role">Talk</span></h3>
+              <p class="tl-meta">Zuse Institute Berlin · Berlin, Germany</p>
+              <ul class="talk-list">
+                <li>Optimal Decision Trees for Financial Optimization (preliminary results)</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">April 2025</div>
+            <div class="tl-body">
+              <h3>IBM Quantum Optimization Working Group Meeting <span class="role muted">Participant</span></h3>
+              <p class="tl-meta">University of Liverpool · Liverpool, United Kingdom</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">September 2024</div>
+            <div class="tl-body">
+              <h3><a href="https://co-at-work.zib.de/" target="_blank" rel="noopener">CO@Work 2024</a> <span
+                  class="role muted">Participant &amp; volunteer</span></h3>
+              <p class="tl-meta">Combinatorial Optimization at Work summer school · Zuse Institute Berlin</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container section-grid">
+        <h2>Experience</h2>
+        <ul class="timeline">
+          <li>
+            <div class="tl-date">Sep 2026 – present</div>
+            <div class="tl-body">
+              <h3>PhD Researcher</h3>
+              <p class="tl-meta"><a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute Berlin</a>
+                · Berlin</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Jun – Aug 2026</div>
+            <div class="tl-body">
+              <h3>Research Scientist Intern</h3>
+              <p class="tl-meta"><a href="https://research.ibm.com/labs/zurich" target="_blank" rel="noopener">IBM
+                  Research Europe</a> · Zürich</p>
+              <p>Among other work, developed the <a href="https://zib-aopt.github.io/QOBLIB/" target="_blank"
+                  rel="noopener">QOBLIB website</a>.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Mar 2024 – May 2026</div>
+            <div class="tl-body">
+              <h3>Student Research Assistant</h3>
+              <p class="tl-meta"><a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute Berlin</a>
+                · Berlin</p>
+              <p>Core contributor to QOBLIB; classical baselines for optimization benchmarking.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Oct 2024 – Mar 2025</div>
+            <div class="tl-body">
+              <h3>Research Assistant</h3>
+              <p class="tl-meta"><a href="https://www.nus.edu.sg/" target="_blank" rel="noopener">National University of
+                  Singapore</a> · Singapore</p>
+              <p>Optimal decision trees for financial data.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Jul 2020 – present</div>
+            <div class="tl-body">
+              <h3>Founder &amp; Managing Director</h3>
+              <p class="tl-meta"><a href="https://alster-systems.de/" target="_blank" rel="noopener">Alster Systems
+                  UG</a> · Kaltenkirchen</p>
+              <p>Digital class register used by schools in the Henstedt-Ulzburg region.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="container section-grid">
+        <h2>Education</h2>
+        <ul class="timeline">
+          <li>
+            <div class="tl-date">2026 – present</div>
+            <div class="tl-body">
+              <h3>Doctoral studies in Mathematics</h3>
+              <p class="tl-meta"><a href="https://www.tu.berlin/" target="_blank" rel="noopener">Technische Universität
+                  Berlin</a> · Research at <a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute
+                  Berlin</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">2023 – 2026</div>
+            <div class="tl-body">
+              <h3>M.Sc. Mathematics</h3>
+              <p class="tl-meta"><a href="https://www.tu.berlin/" target="_blank" rel="noopener">Technische Universität
+                  Berlin</a> · Algorithms and discrete mathematics</p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">2020 – 2023</div>
+            <div class="tl-body">
+              <h3>B.Sc. Mathematics</h3>
+              <p class="tl-meta"><a href="https://www.tu.berlin/" target="_blank" rel="noopener">Technische Universität
+                  Berlin</a> · Algorithms and discrete mathematics</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container section-grid">
+        <h2>Contact</h2>
+        <div class="contact-grid">
+          <div>
+            <div class="prose">
+              <p>
+                Working on something hard? I'd like to hear about it. I'm open to research collaborations, questions
+                about QOBLIB, and invitations to give talks.
+              </p>
+            </div>
+            <ul class="contact-list">
+              <li>
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <div><span>Email</span><a href="mailto:schicker@zib.de">schicker@zib.de</a></div>
+              </li>
+              <li>
+                <i class="fas fa-building-columns" aria-hidden="true"></i>
+                <div><span>Affiliation</span><a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute
+                    Berlin</a></div>
+              </li>
+              <li>
+                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                <div><span>Location</span>Berlin, Germany</div>
+              </li>
+              <li>
+                <i class="fab fa-orcid" aria-hidden="true"></i>
+                <div><span>ORCID</span><a href="https://orcid.org/0009-0008-8939-7791" target="_blank"
+                    rel="noopener">0009-0008-8939-7791</a></div>
+              </li>
+            </ul>
+          </div>
+          <pre class="fox" aria-hidden="true">
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⣔⣝⠮⠾⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⠀⠀⠀⠀⢀⠰⡨⡯⠊⠀⠀⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⣠⢲⢤⢤⢄⣀⠀⠀⠀⠀⠀⠀⠀⠠⡒⢕⠴⣁⡀⢀⢴⢱⢑⡕⠁⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⡗⠉⠉⠘⠣⢗⡌⢎⢲⢤⢄⡠⡰⡩⡊⢆⢣⠺⡐⡍⡣⡛⡜⡈⡁⠒⡐⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⢈⠧⣣⠗⢕⠱⡨⢢⠱⡡⢅⢣⠱⡘⡔⡅⡣⡩⡒⣜⠒⢄⠀⢰⠀⠀⠀⠀           
-⠀⠀⠀⠀⠀⠀⠸⡀⠀⠀⠰⣊⠁⡠⢇⠣⡣⡑⡅⡣⡱⡘⡌⢆⢣⠱⡨⢢⢃⡎⡌⢆⠧⡸⠀⠎⠀⠀⠀⠀           
-⠀⠀⠀⠀⠀⠀⠀⠡⡀⠀⢀⠔⢡⠕⡅⢇⠪⡢⢱⠨⡢⡱⡘⡌⢆⢣⠱⡡⡃⢎⠇⡕⡑⡕⡌⠀⠀              
+⠀⠀⠀⠀⠀⠀⠇⠀⠀⠀⠀⠀⢈⠧⣣⠗⢕⠱⡨⢢⠱⡡⢅⢣⠱⡘⡔⡅⡣⡩⡒⣜⠒⢄⠀⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠸⡀⠀⠀⠰⣊⠁⡠⢇⠣⡣⡑⡅⡣⡱⡘⡌⢆⢣⠱⡨⢢⢃⡎⡌⢆⠧⡸⠀⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠡⡀⠀⢀⠔⢡⠕⡅⢇⠪⡢⢱⠨⡢⡱⡘⡌⢆⢣⠱⡡⡃⢎⠇⡕⡑⡕⡌⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠑⡄⠘⣀⡇⢇⢎⠮⡩⡊⢆⢣⠱⡐⢕⠸⡨⢢⠣⢪⣘⡔⡑⡅⡕⡌⢎⠦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⢰⢸⢐⢅⢣⠱⣘⡌⢆⢣⢱⢡⡣⡕⡅⡣⢳⣻⣞⡎⢆⠕⡌⡕⢜⠐⢉⠝⢡⢤⢤⢲⣄⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⡣⡊⢆⠕⢵⣻⣽⡎⢆⠕⠁⣥⠅⠈⠊⠪⠓⡫⢣⢑⠕⠌⠊⠈⠚⠓⣆⣌⢧⠁⠁⡥⡇⠀⠀⠀⠀⠀
@@ -117,500 +475,465 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⣎⢗⢧⡣⡯⡆⠦⠴⠤⠦⠴⠄⠒⠓⠈⠉⠁⠀⠀⡀⡷⡱⣕⠵⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠉⠉⠉⠉⠉⠉⠉⠛⠚⠹⠞⠚⠙⠑⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣸⠉⠉⠁⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢢⢣⠀⡀⠀⠀⠀⠀⢀⢰⡨⠊⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠉⠂⠵⢅⣄⣂⠤⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-      </pre>
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⠉⠂⠵⢅⣄⣂⠤⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+        </div>
+      </div>
+    </section>
+  </main>
 
-      <p class="hero-tagline">PhD Researcher · Optimization & Algorithms</p>
-      <a href="#about" class="scroll-down-arrow" aria-label="Scroll to About section">
-        <i class="fas fa-chevron-down"></i>
-      </a>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Maximilian Schicker</p>
+      <ul class="footer-links" aria-label="Profiles">
+        <li><a class="brand-scholar" href="https://scholar.google.com/citations?user=H9sqlS0AAAAJ" target="_blank"
+            rel="noopener" aria-label="Google Scholar"><i class="fab fa-google-scholar" aria-hidden="true"></i></a>
+        </li>
+        <li><a class="brand-orcid" href="https://orcid.org/0009-0008-8939-7791" target="_blank" rel="noopener"
+            aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a></li>
+        <li><a class="brand-github" href="https://github.com/mlschicker" target="_blank" rel="noopener"
+            aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
+        <li><a class="brand-linkedin" href="https://www.linkedin.com/in/maximilian-schicker-5089122aa/" target="_blank"
+            rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+        </li>
+        <li><a class="brand-email" href="mailto:schicker@zib.de" aria-label="Email"><i class="fas fa-envelope"
+              aria-hidden="true"></i></a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="about-section">
-    <div class="about-text">
-      <h2>About Me</h2>
-      <p>
-        I'm a PhD researcher at <a href="https://www.zib.de/" target="_blank">Zuse Institute Berlin</a> and Research
-        Scientist Intern at <a href="https://research.ibm.com/labs/zurich" target="_blank">IBM Research Zürich</a>.
-        Optimization drew me in because of the tension at its core — problems that are provably intractable in the
-        worst case, yet often surprisingly solvable in practice. I work on combinatorial problems, algorithm design,
-        and quantum optimization, collaborating with researchers across academia and industry. I also run a software
-        company I founded at 18, which taught me that the hardest optimization problems rarely come with a clean
-        objective function.
-      </p>
-    </div>
-    <div class="about-photo">
-      <!-- Replace with your own profile image -->
-      <img src="images/profile_picture_new.jpeg" alt="Profile Photo" />
-    </div>
-  </section>
-
-
-
-  <!-- Research Interests Section -->
-  <section id="research" class="research-section">
-    <h2>Research Interests</h2>
-    <ul class="research-list">
-      <li>Combinatorial Optimization</li>
-      <li>Quantum Optimization</li>
-      <li>Algorithm Design & Analysis</li>
-      <li>Scheduling Theory</li>
-      <li>Discrete Mathematics</li>
-      <li>Mathematical Programming</li>
-    </ul>
-  </section>
-
-  <section id="experience" class="experience">
-    <h2>Experience</h2>
-
-    <div class="timeline-container">
-      <div class="timeline-item ongoing-item">
-        <div class="timeline-date">
-          <span>Jun 2026 - Ongoing</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Research Scientist Intern</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://research.ibm.com/labs/zurich" target="_blank">IBM
-              Research</a>, Zürich</p>
-          <ul>
-            <li>Research internship at IBM Research Europe – Zürich</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <span>Mar 2024 - May 2026</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Student Research Assistant</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://www.zib.de/" target="_blank">Zuse Institute
-              Berlin</a>, Berlin</p>
-          <ul>
-            <li>Key contributor to "Quantum Optimization Benchmarking Library – The Intractable Decathlon" project</li>
-            <li>Implemented and analyzed classical baselines for optimization algorithm benchmarking</li>
-            <li>Collaborated with IBM and international research partners</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <span>Oct 2024 - Mar 2025</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Research Assistant</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://www.nus.edu.sg/" target="_blank">National University
-              of Singapore</a>, Singapore</p>
-          <ul>
-            <li>Developed and applied Optimal Decision Trees for modeling complex financial relationships</li>
-            <li>Applied optimization techniques in financial contexts</li>
-            <li>Presented preliminary results at MODAL Berlin Algorithmic Intelligence Workshop 2025</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item ongoing-item">
-        <div class="timeline-date">
-          <span>Jul 2020 - Ongoing</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Founder & CEO</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://alster-systems.de/" target="_blank">Alster Systems UG
-              (haftungsbeschränkt)</a>, Kaltenkirchen</p>
-          <ul>
-            <li>Founded a software company at age 18, growing it from idea to deployed product</li>
-            <li>Brought a digital class register to market, deploying it at multiple schools in the Henstedt-Ulzburg
-              region</li>
-            <li>Managed all business operations: strategy, customer relations, hiring, and accounting</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <section id="education" class="education">
-    <h2>Education</h2>
-
-    <div class="timeline-container">
-      <div class="timeline-item ongoing-item">
-        <div class="timeline-date">
-          <span>Sep 2026 - Ongoing</span>
-        </div>
-        <div class="timeline-content">
-          <h3>PhD Student</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://www.zib.de/" target="_blank">Zuse Institute
-              Berlin</a>, Berlin</p>
-          <ul>
-            <li>Research in optimization and algorithms</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <span>Sep 2023 - May 2026</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Master of Science in Mathematics</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://www.tu.berlin/" target="_blank">Technische Universität
-              Berlin</a>, Berlin</p>
-          <ul>
-            <li>Specialization in Algorithms and Discrete Mathematics</li>
-            <li>Focus on Optimization Theory and Computational Methods</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <span>2020 - 2023</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Bachelor of Science in Mathematics</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://www.tu.berlin/" target="_blank">Technische Universität
-              Berlin</a>, Berlin</p>
-          <ul>
-            <li>Specialization in Algorithms and Discrete Mathematics</li>
-            <li>Bachelor Thesis: "Competitive Algorithms for Non-Clairvoyant Scheduling with Lossy Preemption" (Grade:
-              1.0)
-            </li>
-            <li>Overall Grade: 1.8 (German grading system: 1.0 is highest)</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">
-          <span>2012 - 2020</span>
-        </div>
-        <div class="timeline-content">
-          <h3>Abitur (University Entrance Qualification)</h3>
-          <p><i class="fas fa-location-dot"></i> <a href="https://alstergymnasium.de/" target="_blank">Alstergymnasium
-              Henstedt-Ulzburg</a>, Henstedt-Ulzburg</p>
-          <ul>
-            <li>Physics Profile</li>
-            <li>Overall Grade: 1.5</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- Publications Section -->
-  <section id="publications" class="publications-section">
-    <h2>Publications</h2>
-
-    <div class="featured-publication">
-      <span class="featured-badge"><i class="fas fa-star"></i> Nature Computational Science · 2026</span>
-      <h3>The Quantum Optimization Benchmarking Library</h3>
-      <p class="publication-authors">Thorsten Koch, David E. Bernal Neira, Ying Chen, Giorgio Cortiana, Daniel J.
-        Egger, Raoul Heese, Narendra N. Hegade, Alejandro Gomez Cadavid, Rhea Huang, Toshinari Itoko, Thomas Kleinert,
-        Pedro Maciel Xavier, Naeimeh Mohseni, Jhon A. Montanez-Barrera, Koji Nakano, Giacomo Nannicini, Corey O'Meara,
-        Justin Pauckert, Manuel Proissl, Anurag Ramesh, <strong>Maximilian Schicker</strong>, Noriaki Shimada,
-        Mitsuharu Takeori, Victor Valls, David Van Bulck, Stefan Woerner, and Christa Zoufal</p>
-      <p class="publication-description">
-        A comprehensive benchmarking library for optimization algorithms, creating a "decathlon" for optimization
-        methods with realistic benchmarks on particularly hard combinatorial problems. The project involves systematic
-        analysis and comparison of modern optimization methods across a broad collection of challenging problems, in
-        collaboration with IBM and international research partners.
-      </p>
-      <div class="publication-links">
-        <a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank" class="btn-small">Published in Nature</a>
-        <a href="https://arxiv.org/abs/2504.03832" target="_blank" class="btn-small">Preprint on arXiv</a>
-        <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" class="btn-small">GitHub Repository</a>
-      </div>
-    </div>
-
-    <div class="publication-list">
-      <div class="publication-item">
-        <h3>Bachelor Thesis: Competitive Algorithms for Non-Clairvoyant Scheduling with Lossy Preemption</h3>
-        <p class="publication-authors">Maximilian Schicker</p>
-        <p class="publication-venue"><i class="fas fa-graduation-cap"></i> <a href="https://www.tu.berlin/"
-            target="_blank">Technische Universität Berlin</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> 2023</p>
-        <p class="publication-description">
-          Analysis and development of competitive algorithms for scheduling problems where job durations are unknown and
-          preemption incurs cost. Thesis completed under the supervision of Prof. Dr. Max Klimm. Achieved grade 1.0.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Conferences & Workshops Section -->
-  <section id="conferences" class="conferences-section">
-    <h2>Conferences & Workshops</h2>
-
-    <div class="conference-grid">
-      <div class="conference-card">
-        <h3>IFORS 2026</h3>
-        <p class="conference-venue"><i class="fas fa-location-dot"></i> <a href="https://ifors2026.at/"
-            target="_blank">Vienna, Austria</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> July 2026</p>
-        <p class="conference-description">
-          Attended the conference of the International Federation of Operational Research Societies. Presented two
-          talks: on the Quantum Optimization Benchmarking Library, and an overview titled "Multicores, Manycores, GPUs,
-          HPC, and Quantum: Wishes, Hopes, and Reality." Reconnected with colleagues and discussed the latest
-          developments in operations research and quantum optimization.
-        </p>
-        <div class="conference-links">
-          <a href="https://ifors2026.at/" target="_blank" class="btn-small">Conference Website</a>
-        </div>
-      </div>
-
-      <div class="conference-card">
-        <h3>Quantum Optimization Working Group Meeting 2026</h3>
-        <p class="conference-venue"><i class="fas fa-location-dot"></i> IBM & <a href="https://www.cvut.cz/en"
-            target="_blank">Czech Technical University Prague</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> June
-          2026</p>
-        <p class="conference-description">
-          Participated in IBM's in-person workshop on quantum optimization research, held at the Czech Technical
-          University (CTU) in Prague. Engaged with international collaborators on ongoing and future research directions
-          in quantum optimization.
-        </p>
-      </div>
-
-      <div class="conference-card">
-        <h3>MODAL Berlin Algorithmic Intelligence Workshop 2025</h3>
-        <p class="conference-venue"><i class="fas fa-location-dot"></i> <a href="https://www.zib.de/"
-            target="_blank">Zuse Institute Berlin</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> June 2025</p>
-        <p class="conference-description">
-          Presented preliminary research results on Optimal Decision Trees in financial optimization. Engaged in
-          scientific discussions leading to new ideas and potential collaborations.
-        </p>
-        <div class="conference-links">
-          <a href="https://zib.de/other/ai2025workshop/" target="_blank" class="btn-small">Workshop Website</a>
-        </div>
-      </div>
-
-      <div class="conference-card">
-        <h3>Quantum Optimization Working Group Meeting 2025</h3>
-        <p class="conference-venue"><i class="fas fa-location-dot"></i> IBM & <a href="https://www.liverpool.ac.uk/"
-            target="_blank">University of Liverpool</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> April 2025</p>
-        <p class="conference-description">
-          Participated in IBM's internal workshop focused on developing new ideas for upcoming research projects in
-          quantum optimization. Gained valuable insights into scientific collaboration and established new contacts in
-          the research community.
-        </p>
-      </div>
-
-      <div class="conference-card">
-        <h3>CO@Work 2024 Summer School</h3>
-        <p class="conference-venue"><i class="fas fa-location-dot"></i> <a href="https://www.zib.de/"
-            target="_blank">Zuse Institute Berlin</a>&nbsp;&nbsp;<i class="fas fa-calendar-alt"></i> Summer 2024</p>
-        <p class="conference-description">
-          Intensive summer school on Combinatorial Optimization with over 40 lectures from renowned researchers from
-          academia and industry. Also served as volunteer helper, including photography and participant coordination
-          during the industry excursion.
-        </p>
-        <div class="conference-links">
-          <a href="https://co-at-work.zib.de/" target="_blank" class="btn-small">Summer School Website</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section">
-    <h2>Get In Touch</h2>
-    <p class="contact-tagline">Working on something hard? Let's talk.</p>
-    <p class="contact-sub">Open to research collaborations, optimization challenges, and new opportunities.</p>
-    <a href="mailto:ml.schicker@outlook.com" class="btn contact-btn">
-      <i class="fas fa-envelope"></i> ml.schicker@outlook.com
-    </a>
-    <p class="contact-location"><i class="fas fa-location-dot"></i> Berlin, Germany</p>
-  </section>
-
-  <div class="contact-container">
-    <a href="https://github.com/mlschicker" target="_blank">
-      <i class="fab fa-github"></i>
-    </a>
-    <a href="https://www.linkedin.com/in/maximilian-schicker-5089122aa/" target="_blank">
-      <i class="fab fa-linkedin"></i>
-    </a>
-    <a href="https://orcid.org/0009-0008-8939-7791" target="_blank">
-      <i class="fab fa-orcid"></i>
-    </a>
-    <a href="https://scholar.google.com/citations?user=H9sqlS0AAAAJ" target="_blank">
-      <i class="fab fa-google-scholar"></i>
-    </a>
-    <a href="mailto:ml.schicker@outlook.com">
-      <i class="fas fa-envelope"></i>
-    </a>
-    <a href="https://schicker.org" target="_blank">
-      <i class="fas fa-globe"></i>
-    </a>
-  </div>
-
-
-  <!-- Footer -->
-  <footer class="footer">
-    <p>© YEAR Maximilian Schicker</p>
   </footer>
+
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const footerText = document.querySelector('.footer p');
-      footerText.textContent = footerText.textContent.replace('YEAR', new Date().getFullYear());
-    });
-
-    // Theme Toggle Functionality
-    const themeToggle = document.getElementById('theme-toggle');
-    const htmlElement = document.documentElement;
-    const themeIcon = themeToggle.querySelector('i');
-
-    // Check for saved theme preference or use system preference
-    const savedTheme = localStorage.getItem('theme');
-    let currentTheme;
-
-    if (savedTheme) {
-      currentTheme = savedTheme;
-    } else {
-      // Default to system preference
-      currentTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    }
-
-    htmlElement.setAttribute('data-theme', currentTheme);
-    updateThemeIcon(currentTheme);
-
-    themeToggle.addEventListener('click', function () {
-      const theme = htmlElement.getAttribute('data-theme');
-      const newTheme = theme === 'dark' ? 'light' : 'dark';
-
-      htmlElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      updateThemeIcon(newTheme);
-    });
-
-    function updateThemeIcon(theme) {
-      if (theme === 'dark') {
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      } else {
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      }
-    }
-
-    // Network graph hero background
     (function () {
-      const canvas = document.getElementById('hero-bg');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const NUM_NODES = 48;
-      const CONNECT_DIST = 145;
-      const SPEED = 0.28;
-      let nodes = [];
-      let animId = null;
-      let accentColor = getComputedStyle(document.documentElement)
-        .getPropertyValue('--accent-color').trim() || '#0D9488';
+      var root = document.documentElement;
 
-      new MutationObserver(() => {
-        accentColor = getComputedStyle(document.documentElement)
-          .getPropertyValue('--accent-color').trim() || '#0D9488';
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Theme toggle
+      var themeToggle = document.getElementById('theme-toggle');
+      var themeIcon = themeToggle.querySelector('i');
+
+      function renderThemeIcon() {
+        var dark = root.getAttribute('data-theme') === 'dark';
+        themeIcon.className = dark ? 'fas fa-sun' : 'fas fa-moon';
+        themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+
+      themeToggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) { }
+        renderThemeIcon();
+      });
+      renderThemeIcon();
+
+      // Mobile navigation
+      var navToggle = document.getElementById('nav-toggle');
+      var navLinks = document.getElementById('nav-links');
+      var navIcon = navToggle.querySelector('i');
+
+      function setNav(open) {
+        navLinks.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        navIcon.className = open ? 'fas fa-xmark' : 'fas fa-bars';
+      }
+
+      navToggle.addEventListener('click', function () {
+        setNav(!navLinks.classList.contains('open'));
+      });
+      navLinks.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') setNav(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setNav(false);
+      });
+
+      // Scroll spy
+      var spyLinks = Array.prototype.slice.call(navLinks.querySelectorAll('a[href^="#"]'));
+      var spySections = spyLinks
+        .map(function (l) { return document.querySelector(l.getAttribute('href')); })
+        .filter(Boolean);
+
+      var HEADER_H = 64;
+      var spyLocked = false;
+      var spyTimer;
+
+      function setActive(id) {
+        spyLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+        });
+      }
+
+      function currentSection() {
+        var doc = document.documentElement;
+        if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+          return spySections[spySections.length - 1].id;
+        }
+        // A section is current once its top has passed just below the fixed header.
+        // Keep this small: a short section must still win over the one after it.
+        var line = HEADER_H + 16;
+        var current = null;
+        spySections.forEach(function (s) {
+          if (s.getBoundingClientRect().top <= line) current = s;
+        });
+        return current ? current.id : null;
+      }
+
+      function updateSpy() {
+        if (spyLocked) return;
+        setActive(currentSection());
+      }
+
+      // Unlocking does not recompute: the clicked link stays highlighted until the
+      // user scrolls again, which also covers targets near the bottom of the page
+      // that cannot be scrolled all the way to the top.
+      function unlockSpy() {
+        spyLocked = false;
+      }
+
+      // While a click-initiated smooth scroll is in flight, keep the clicked link
+      // highlighted instead of lighting up every section that scrolls past.
+      spyLinks.forEach(function (l) {
+        l.addEventListener('click', function () {
+          setActive(l.getAttribute('href').slice(1));
+          spyLocked = true;
+          clearTimeout(spyTimer);
+          spyTimer = setTimeout(unlockSpy, 1500);
+        });
+      });
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', function () {
+          if (spyLocked) { clearTimeout(spyTimer); unlockSpy(); }
+        });
+      }
+
+      var spyPending = false;
+      window.addEventListener('scroll', function () {
+        if (spyPending) return;
+        spyPending = true;
+        requestAnimationFrame(function () { spyPending = false; updateSpy(); });
+      }, { passive: true });
+      window.addEventListener('resize', updateSpy);
+      updateSpy();
+
+      // Hero background: a drifting geometric graph. It reacts to the pointer and every
+      // few seconds highlights a real structure on the current graph, alternating between
+      // a minimum spanning tree (Kruskal) and a shortest path (Dijkstra).
+      var canvas = document.getElementById('hero-bg');
+      if (!canvas || !canvas.getContext) return;
+      var hero = canvas.parentElement;
+      var caption = document.getElementById('hero-caption');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var ctx = canvas.getContext('2d');
+      var CONNECT_DIST = 150;
+      var SPEED = 0.18;
+      var POINTER_R = 170;
+      var nodes = [];
+      var animId = null;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var pointer = null;
+      var show = null;
+      var lastKind = 'path';
+      var nextShowAt = 0;
+
+      function accent() {
+        return getComputedStyle(root).getPropertyValue('--accent').trim() || '#0f766e';
+      }
+
+      function setCaption(text, opacity) {
+        if (!caption) return;
+        if (text !== null) caption.textContent = text;
+        caption.style.opacity = opacity;
+      }
+
+      function fitBuffer() {
+        // Keep the backing store in sync with the element's CSS size. The hero
+        // changes height when web fonts arrive or the viewport resizes; a stale
+        // buffer would otherwise be stretched and clipped at the bottom.
+        var w = canvas.clientWidth, h = canvas.clientHeight;
+        var bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+        if (canvas.width !== bw || canvas.height !== bh) {
+          var oldW = canvas.width / dpr || w, oldH = canvas.height / dpr || h;
+          canvas.width = bw;
+          canvas.height = bh;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          nodes.forEach(function (n) {
+            n.x = n.x / oldW * w;
+            n.y = n.y / oldH * h;
+          });
+        }
+        return { w: w, h: h };
+      }
 
       function init() {
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        nodes = Array.from({ length: NUM_NODES }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          vx: (Math.random() - 0.5) * SPEED,
-          vy: (Math.random() - 0.5) * SPEED,
-        }));
+        var size = fitBuffer();
+        // Node count follows the hero's area so the graph is neither sparse on
+        // wide monitors nor crowded on phones.
+        var count = Math.round(Math.min(90, Math.max(30, size.w * size.h / 14000)));
+        nodes = [];
+        for (var i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * size.w,
+            y: Math.random() * size.h,
+            vx: (Math.random() - 0.5) * SPEED,
+            vy: (Math.random() - 0.5) * SPEED
+          });
+        }
       }
 
-      function frame() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const dx = nodes[i].x - nodes[j].x;
-            const dy = nodes[i].y - nodes[j].y;
-            const d = Math.hypot(dx, dy);
+      function graphEdges() {
+        var list = [];
+        for (var i = 0; i < nodes.length; i++) {
+          for (var j = i + 1; j < nodes.length; j++) {
+            var d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+            if (d < CONNECT_DIST) list.push({ i: i, j: j, d: d });
+          }
+        }
+        return list;
+      }
+
+      // Kruskal's algorithm; returns tree edges in the order they were added
+      function spanningTree(edges) {
+        var parent = nodes.map(function (_, i) { return i; });
+        function find(a) {
+          while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; }
+          return a;
+        }
+        var tree = [];
+        edges.slice().sort(function (a, b) { return a.d - b.d; }).forEach(function (e) {
+          var ra = find(e.i), rb = find(e.j);
+          if (ra !== rb) { parent[ra] = rb; tree.push([e.i, e.j]); }
+        });
+        return tree;
+      }
+
+      // Dijkstra from a random node to the farthest node it can reach
+      function shortestPath(edges) {
+        var adj = nodes.map(function () { return []; });
+        edges.forEach(function (e) {
+          adj[e.i].push({ to: e.j, d: e.d });
+          adj[e.j].push({ to: e.i, d: e.d });
+        });
+        var best = [];
+        for (var attempt = 0; attempt < 4 && best.length < 5; attempt++) {
+          var src = Math.floor(Math.random() * nodes.length);
+          var dist = nodes.map(function () { return Infinity; });
+          var prev = nodes.map(function () { return -1; });
+          var done = nodes.map(function () { return false; });
+          dist[src] = 0;
+          for (; ;) {
+            var u = -1;
+            for (var k = 0; k < nodes.length; k++) {
+              if (!done[k] && dist[k] < Infinity && (u < 0 || dist[k] < dist[u])) u = k;
+            }
+            if (u < 0) break;
+            done[u] = true;
+            for (var a = 0; a < adj[u].length; a++) {
+              var e = adj[u][a];
+              if (dist[u] + e.d < dist[e.to]) { dist[e.to] = dist[u] + e.d; prev[e.to] = u; }
+            }
+          }
+          var far = src;
+          for (var t = 0; t < nodes.length; t++) {
+            if (dist[t] < Infinity && dist[t] > dist[far]) far = t;
+          }
+          var path = [];
+          for (var v = far; prev[v] >= 0; v = prev[v]) path.unshift([prev[v], v]);
+          if (path.length > best.length) best = path;
+        }
+        return best;
+      }
+
+      function planShow(now) {
+        var edges = graphEdges();
+        var kind = lastKind === 'mst' ? 'path' : 'mst';
+        var list = kind === 'mst' ? spanningTree(edges) : shortestPath(edges);
+        if (list.length < 3) return null;
+        lastKind = kind;
+        // Kruskal on a disconnected graph yields a forest; say so.
+        var connected = list.length === nodes.length - 1;
+        return {
+          kind: kind,
+          label: kind === 'path' ? 'shortest path' : (connected ? 'minimum spanning tree' : 'minimum spanning forest'),
+          edges: list,
+          t0: now,
+          reveal: kind === 'mst' ? 2400 : 1600,
+          hold: 2200,
+          fade: 900
+        };
+      }
+
+      function drawShow(now, color) {
+        var t = now - show.t0;
+        var total = show.reveal + show.hold + show.fade;
+        if (t > total) {
+          show = null;
+          nextShowAt = now + 3500 + Math.random() * 3000;
+          setCaption(null, 0);
+          return;
+        }
+        var alpha = t > show.reveal + show.hold ? 1 - (t - show.reveal - show.hold) / show.fade : 1;
+        var count = Math.min(show.edges.length, Math.ceil(show.edges.length * Math.min(1, t / show.reveal)));
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 1.25;
+        ctx.globalAlpha = 0.4 * alpha;
+        ctx.beginPath();
+        for (var k = 0; k < count; k++) {
+          var a = nodes[show.edges[k][0]], b = nodes[show.edges[k][1]];
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.7 * alpha;
+        var seen = {};
+        for (var m = 0; m < count; m++) {
+          for (var s = 0; s < 2; s++) {
+            var idx = show.edges[m][s];
+            if (seen[idx]) continue;
+            seen[idx] = true;
+            ctx.beginPath();
+            ctx.arc(nodes[idx].x, nodes[idx].y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        // Mark the two endpoints of a path
+        if (show.kind === 'path') {
+          var ends = [show.edges[0][0], show.edges[show.edges.length - 1][1]];
+          ctx.lineWidth = 1.25;
+          ctx.globalAlpha = 0.85 * alpha;
+          for (var q = 0; q < 2; q++) {
+            ctx.beginPath();
+            ctx.arc(nodes[ends[q]].x, nodes[ends[q]].y, 6, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+        setCaption(show.label, Math.min(1, t / 600) * alpha);
+      }
+
+      function draw(step, now) {
+        var size = fitBuffer();
+        var w = size.w, h = size.h;
+        var color = accent();
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = color;
+
+        // Edges of the geometric graph, brighter near the pointer
+        for (var i = 0; i < nodes.length; i++) {
+          for (var j = i + 1; j < nodes.length; j++) {
+            var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+            var d = Math.hypot(dx, dy);
             if (d < CONNECT_DIST) {
-              ctx.save();
-              ctx.globalAlpha = (1 - d / CONNECT_DIST) * 0.18;
-              ctx.strokeStyle = accentColor;
-              ctx.lineWidth = 1;
+              var alpha = (1 - d / CONNECT_DIST) * 0.14;
+              if (pointer) {
+                var pm = Math.hypot((nodes[i].x + nodes[j].x) / 2 - pointer.x, (nodes[i].y + nodes[j].y) / 2 - pointer.y);
+                if (pm < POINTER_R) alpha += (1 - pm / POINTER_R) * 0.3;
+              }
+              ctx.globalAlpha = alpha;
               ctx.beginPath();
               ctx.moveTo(nodes[i].x, nodes[i].y);
               ctx.lineTo(nodes[j].x, nodes[j].y);
               ctx.stroke();
-              ctx.restore();
             }
           }
         }
-        ctx.save();
-        ctx.fillStyle = accentColor;
-        ctx.globalAlpha = 0.45;
-        nodes.forEach(n => {
+
+        // Threads from the pointer to nearby nodes
+        if (pointer) {
+          for (var p = 0; p < nodes.length; p++) {
+            var pdist = Math.hypot(nodes[p].x - pointer.x, nodes[p].y - pointer.y);
+            if (pdist < POINTER_R) {
+              ctx.globalAlpha = (1 - pdist / POINTER_R) * 0.3;
+              ctx.beginPath();
+              ctx.moveTo(pointer.x, pointer.y);
+              ctx.lineTo(nodes[p].x, nodes[p].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Nodes, with drift and a gentle pull toward the pointer. Motion pauses while a
+        // structure is being shown so that what is drawn stays a valid tree or path.
+        var moving = step && !(show && now - show.t0 < show.reveal + show.hold);
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.35;
+        nodes.forEach(function (n) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, 2.5, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, 2, 0, Math.PI * 2);
           ctx.fill();
+          if (!moving) return;
           n.x += n.vx;
           n.y += n.vy;
-          if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-          if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+          if (pointer) {
+            var px = pointer.x - n.x, py = pointer.y - n.y;
+            var pd = Math.hypot(px, py);
+            if (pd < POINTER_R && pd > 1) {
+              var pull = (1 - pd / POINTER_R) * 0.004;
+              n.x += px * pull;
+              n.y += py * pull;
+            }
+          }
+          if (n.x < 0) { n.x = 0; n.vx = Math.abs(n.vx); }
+          if (n.x > w) { n.x = w; n.vx = -Math.abs(n.vx); }
+          if (n.y < 0) { n.y = 0; n.vy = Math.abs(n.vy); }
+          if (n.y > h) { n.y = h; n.vy = -Math.abs(n.vy); }
         });
-        ctx.restore();
+
+        if (step) {
+          if (!show && now >= nextShowAt) show = planShow(now);
+          if (show) drawShow(now, color);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function frame(now) {
+        draw(true, now);
         animId = requestAnimationFrame(frame);
       }
 
-      new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-          if (!animId) frame();
-        } else {
-          cancelAnimationFrame(animId);
-          animId = null;
-        }
-      }, { threshold: 0 }).observe(canvas.parentElement);
+      function start() {
+        if (reduceMotion) { draw(false, 0); return; }
+        if (!animId) animId = requestAnimationFrame(frame);
+      }
 
-      window.addEventListener('resize', () => {
-        init();
+      function stop() {
+        if (animId) cancelAnimationFrame(animId);
+        animId = null;
+      }
+
+      hero.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = canvas.getBoundingClientRect();
+        pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
       });
+      hero.addEventListener('pointerleave', function () { pointer = null; });
+
+      new MutationObserver(function () { if (reduceMotion) draw(false, 0); })
+        .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries[0].isIntersecting ? start() : stop();
+        }, { threshold: 0 }).observe(hero);
+      }
+
+      // Redraw whenever the hero changes size (viewport resize, font load, orientation change)
+      function refit() { if (reduceMotion || !animId) draw(false, 0); }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(refit).observe(hero);
+      } else {
+        window.addEventListener('resize', refit);
+      }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 
       init();
-      frame();
+      nextShowAt = performance.now() + 1500;
+      start();
     })();
-
-    // Scroll spy — highlight active nav link
-    (function () {
-      const spyLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-      const spySections = Array.from(spyLinks)
-        .map(l => document.querySelector(l.getAttribute('href')))
-        .filter(Boolean);
-
-      const spyObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            spyLinks.forEach(l => l.classList.remove('active'));
-            const link = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-            if (link) link.classList.add('active');
-          }
-        });
-      }, { rootMargin: '-70px 0px -65% 0px', threshold: 0 });
-
-      spySections.forEach(s => spyObserver.observe(s));
-    })();
-
-    // Scroll fade-in
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          fadeObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    document.querySelectorAll('section:not(#hero)').forEach(el => {
-      el.classList.add('fade-in');
-      fadeObserver.observe(el);
-    });
   </script>
-
 </body>
 
 </html>
