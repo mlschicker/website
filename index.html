@@ -157,8 +157,8 @@
         <div class="prose">
           <p>
             I'm a PhD researcher at the <a href="https://www.zib.de/" target="_blank" rel="noopener">Zuse Institute
-              Berlin</a> (ZIB). I care most about the gap between worst-case hardness and what solvers actually
-            achieve, and about measuring that gap honestly for classical and quantum methods alike. Much of my recent
+              Berlin</a> (ZIB). What interests me most is the gap between worst-case hardness and real solver
+            performance. I want to measure that gap honestly, whether the solver is classical or quantum. Much of my recent
             work has gone into the <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener">Quantum
               Optimization Benchmarking Library</a> (QOBLIB), which was built for exactly that
             comparison.
@@ -180,43 +180,36 @@
     <section id="research" class="section">
       <div class="container section-grid">
         <h2>Research</h2>
-        <div>
-          <div class="group">
-            <p class="subheading">Projects</p>
-            <ul class="pub-list">
-              <li>
-                <h3 class="pub-title"><a href="https://zib-aopt.github.io/QOBLIB/" target="_blank"
-                    rel="noopener">Quantum Optimization Benchmarking Library (QOBLIB)</a></h3>
-                <p class="pub-venue">Zuse Institute Berlin, IBM, and international partners · Core contributor since
-                  2024</p>
-                <p class="pub-abstract">
-                  Ten classes of hard combinatorial optimization problems, an "intractable decathlon", with instances,
-                  baseline results, and evaluation protocols that put classical and quantum methods on a common
-                  footing. I also built the project's website, which tracks the state of the art on every instance.
-                </p>
-                <div class="pub-links">
-                  <a href="https://zib-aopt.github.io/QOBLIB/" target="_blank" rel="noopener"><i
-                      class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Website</a>
-                  <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener"><i class="fab fa-github"
-                      aria-hidden="true"></i>Code and data</a>
-                  <a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank" rel="noopener">Paper</a>
-                </div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="group">
-            <p class="subheading">Interests</p>
-            <ul class="interest-list" aria-label="Research interests">
-              <li>Combinatorial optimization</li>
-              <li>Quantum optimization</li>
-              <li>Algorithm design and analysis</li>
-              <li>Scheduling theory</li>
-              <li>Mathematical programming</li>
-              <li>Discrete mathematics</li>
-            </ul>
-          </div>
-        </div>
+        <ul class="pub-list">
+          <li>
+            <h3 class="pub-title">Benchmarking classical and quantum optimization</h3>
+            <p class="pub-abstract">
+              As a core contributor to the Quantum Optimization Benchmarking Library (QOBLIB) since 2024, I help
+              maintain an "intractable decathlon": ten classes of hard combinatorial problems with instances,
+              baseline results and a shared evaluation protocol. I also built the project's website, which tracks the best known
+              result on every instance.
+            </p>
+            <div class="pub-links">
+              <a href="https://zib-aopt.github.io/QOBLIB/" target="_blank" rel="noopener"><i
+                  class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Website</a>
+              <a href="https://github.com/ZIB-AOPT/QOBLIB" target="_blank" rel="noopener"><i class="fab fa-github"
+                  aria-hidden="true"></i>Code and data</a>
+              <a href="https://doi.org/10.1038/s43588-026-00991-1" target="_blank" rel="noopener">Paper</a>
+            </div>
+          </li>
+          <li>
+            <h3 class="pub-title">Higher-order binary optimization</h3>
+            <p class="pub-abstract">
+              Solution methods for unconstrained binary problems whose objective has terms of degree three or more.
+              These problems arise naturally in quantum optimization but fall outside the quadratic models most
+              solvers are built for.
+            </p>
+            <div class="pub-links">
+              <a href="https://github.com/mlschicker/hues" target="_blank" rel="noopener"><i class="fab fa-github"
+                  aria-hidden="true"></i>HUES solver</a>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
